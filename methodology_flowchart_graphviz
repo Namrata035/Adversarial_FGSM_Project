@@ -1,0 +1,28 @@
+digraph {
+	fontsize=12 rankdir=TB
+	node [fillcolor="#E8F0FE" shape=rectangle style="rounded,filled"]
+	A [label="Data Ingestion
+(Load CSV + Images)"]
+	B [label="Preprocessing
+(Resize, Normalize, Augment)"]
+	C [label="Model Training
+(ResNet18 / Fine-tune)"]
+	D [label="Adversarial Attack
+(Generate FGSM/PGD)"]
+	E [label="Evaluation
+(accuracy, precision, recall, loss)"]
+	F [label="Visualization & UI
+(Streamlit: compare clean vs adv)"]
+	G [label="Deployment
+(Docker / REST API)"]
+	node [fillcolor="#FEE8E8" shape=diamond style=filled]
+	H [label="Robust enough?"]
+	A -> B
+	B -> C
+	C -> D
+	D -> E
+	E -> H
+	H -> F [label=Yes color=green]
+	H -> C [label="No: Adversarial Training" color=red]
+	F -> G
+}
